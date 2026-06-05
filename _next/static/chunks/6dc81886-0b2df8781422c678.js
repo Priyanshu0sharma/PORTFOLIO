@@ -4152,12 +4152,68 @@
         .pc-socials a svg { width: 18px; height: 18px; fill: currentColor; }
         .pc-lets-connect { background: #8b5cf6; color: white; border: none; border-radius: 25px; padding: 12px 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease; }
         .pc-lets-connect:hover { background: #7c3aed; }
+        
+        /* Custom mobile scrollbar track & thumb */
+        .custom-mobile-scrollbar {
+            position: fixed;
+            right: 8px;
+            top: 80px;
+            bottom: 80px;
+            width: 4px;
+            z-index: 10000;
+            display: none;
+            pointer-events: auto;
+            touch-action: none;
+        }
+        
+        .custom-mobile-scrollbar-track {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .custom-mobile-scrollbar-thumb {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 36px;
+            border-radius: 14px;
+            background: #e11d48;
+            background-image: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 10px rgba(225, 29, 72, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            cursor: pointer;
+            touch-action: none;
+            z-index: 10001;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        
         @media (max-width: 900px) {
+            .custom-mobile-scrollbar {
+                display: block;
+            }
+            body::-webkit-scrollbar {
+                display: none !important;
+            }
+            body {
+                -ms-overflow-style: none !important;
+                scrollbar-width: none !important;
+            }
             #priyanshu-root {
                 flex-direction: column;
                 gap: 40px;
                 padding-top: 100px;
                 padding-bottom: 40px;
+            }
+            .pc-card-wrapper {
+                touch-action: pan-y !important;
             }
             .pc-side-details { text-align: center; padding: 0 20px; }
             .pc-side-details ul li { justify-content: center; }
@@ -4395,10 +4451,110 @@
         start();
     }
 
+    function initCustomScrollbar() {
+        if (document.getElementById('custom-mobile-scrollbar')) return;
+
+        const scrollbar = document.createElement('div');
+        scrollbar.id = 'custom-mobile-scrollbar';
+        scrollbar.className = 'custom-mobile-scrollbar';
+        scrollbar.innerHTML = `
+            <div class="custom-mobile-scrollbar-track"></div>
+            <div id="custom-mobile-scrollbar-thumb" class="custom-mobile-scrollbar-thumb">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="8 9 12 5 16 9"></polyline>
+                    <polyline points="16 15 12 19 8 15"></polyline>
+                </svg>
+            </div>
+        `;
+        document.body.appendChild(scrollbar);
+
+        const thumb = document.getElementById('custom-mobile-scrollbar-thumb');
+        let isDragging = false;
+        let startY = 0;
+        let startThumbTop = 0;
+
+        function updateThumbPosition() {
+            if (isDragging) return;
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const trackHeight = scrollbar.clientHeight - thumb.clientHeight;
+            
+            if (docHeight <= 0) {
+                thumb.style.top = '0px';
+                return;
+            }
+            
+            const percent = scrollTop / docHeight;
+            const thumbTop = percent * trackHeight;
+            thumb.style.top = `${Math.max(0, Math.min(trackHeight, thumbTop))}px`;
+        }
+
+        function scrollWindowFromThumb(thumbTop) {
+            const trackHeight = scrollbar.clientHeight - thumb.clientHeight;
+            if (trackHeight <= 0) return;
+            const percent = Math.max(0, Math.min(1, thumbTop / trackHeight));
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            window.scrollTo(0, percent * docHeight);
+        }
+
+        thumb.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startY = e.touches[0].clientY;
+            startThumbTop = parseFloat(thumb.style.top || 0);
+            thumb.style.transform = 'translateX(-50%) scale(1.1)';
+            e.preventDefault();
+        }, { passive: false });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const deltaY = e.touches[0].clientY - startY;
+            const trackHeight = scrollbar.clientHeight - thumb.clientHeight;
+            const newThumbTop = Math.max(0, Math.min(trackHeight, startThumbTop + deltaY));
+            thumb.style.top = `${newThumbTop}px`;
+            scrollWindowFromThumb(newThumbTop);
+            e.preventDefault();
+        }, { passive: false });
+
+        window.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            thumb.style.transform = 'translateX(-50%)';
+        });
+
+        thumb.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startY = e.clientY;
+            startThumbTop = parseFloat(thumb.style.top || 0);
+            thumb.style.transform = 'translateX(-50%) scale(1.1)';
+            e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaY = e.clientY - startY;
+            const trackHeight = scrollbar.clientHeight - thumb.clientHeight;
+            const newThumbTop = Math.max(0, Math.min(trackHeight, startThumbTop + deltaY));
+            thumb.style.top = `${newThumbTop}px`;
+            scrollWindowFromThumb(newThumbTop);
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            thumb.style.transform = 'translateX(-50%)';
+        });
+
+        window.addEventListener('scroll', updateThumbPosition);
+        window.addEventListener('resize', updateThumbPosition);
+        setTimeout(updateThumbPosition, 100);
+    }
     
     function ensureInjected() {
         if (!document.getElementById('priyanshu-root')) {
             injectCard();
+        }
+        if (!document.getElementById('custom-mobile-scrollbar')) {
+            initCustomScrollbar();
         }
     }
     
