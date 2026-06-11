@@ -1996,7 +1996,7 @@ a[title="Home"] {
                     <div class="absolute inset-0 size-full"><img class="absolute inset-0 size-full object-cover" src="/images/Edu%20image/dvp.png" alt="Clutch Market" loading="lazy" /><span class="transition-all duration-300 ease-in-out absolute inset-0 bg-gradient-to-b opacity-50 from-black via-black to-black"></span></div>
                     <div
                         class="opacity-0 transition-all duration-300 ease-in-out absolute bottom-6 left-8 right-8 translate-x-0"><span class="absolute left-0 w-full h-2 rounded-2 bg-black opacity-20"></span><span class="absolute left-0 w-full h-2 rounded-2 bg-white origin-left hidden" style="transform:scaleX(0)"></span></div>
-            </button><button type="button" class="transition-all duration-300 ease-in-out relative rounded-8 overflow-hidden size-48 border-2 border-transparent shadow-[0_0_0_0_rgba(255,255,255,0.70)]"><div class="absolute inset-0 size-full"><img class="absolute inset-0 size-full object-cover" src="/Certificate%20image/GUVI.png" alt="Slab Cash" loading="lazy"/><span class="transition-all duration-300 ease-in-out absolute inset-0 bg-gradient-to-b opacity-50 from-black via-black to-black"></span></div><div class="opacity-0 transition-all duration-300 ease-in-out absolute bottom-6 left-8 right-8 translate-x-0"><span class="absolute left-0 w-full h-2 rounded-2 bg-black opacity-20"></span><span class="absolute left-0 w-full h-2 rounded-2 bg-white origin-left hidden" style="transform:scaleX(0)"></span></div></button></div>
+            </button><button type="button" class="transition-all duration-300 ease-in-out relative rounded-8 overflow-hidden size-48 border-2 border-transparent shadow-[0_0_0_0_rgba(255,255,255,0.70)]"><div class="absolute inset-0 size-full"><img class="absolute inset-0 size-full object-cover" src="/Certificate%20image/GUVI.png" alt="Slab Cash" loading="lazy"/><span class="transition-all duration-300 ease-in-out absolute inset-0 bg-gradient-to-b opacity-50 from-black via-black to-black"></span></div><div class="opacity-0 transition-all duration-300 ease-in-out absolute bottom-6 left-8 right-8 translate-x-0"><span class="absolute left-0 w-full h-2 rounded-2 bg-black opacity-20"></span><span class="absolute left-0 w-full h-2 rounded-2 bg-white origin-left hidden" style="transform:scaleX(0)"></span></div></button><button type="button" class="transition-all duration-300 ease-in-out relative rounded-8 overflow-hidden size-48 border-2 border-transparent shadow-[0_0_0_0_rgba(255,255,255,0.70)]"><div class="absolute inset-0 size-full"><img class="absolute inset-0 size-full object-cover" src="/Certificate%20image/mongodb.png" alt="MongoDB" loading="lazy"/><span class="transition-all duration-300 ease-in-out absolute inset-0 bg-gradient-to-b opacity-50 from-black via-black to-black"></span></div><div class="opacity-0 transition-all duration-300 ease-in-out absolute bottom-6 left-8 right-8 translate-x-0"><span class="absolute left-0 w-full h-2 rounded-2 bg-black opacity-20"></span><span class="absolute left-0 w-full h-2 rounded-2 bg-white origin-left hidden" style="transform:scaleX(0)"></span></div></button></div>
         </div>
         </div>
         </div>
@@ -3021,6 +3021,10 @@ setInterval(() => {
             certTitle = 'Web Development';
             certDesc = 'Completed the course Web Development from GUVI (Google for Education Partner).';
             certUrl = '/Certificate%20image/GUVI.png';
+        } else if (src.includes('mongodb.png')) {
+            certTitle = 'MongoDB';
+            certDesc = 'Completed MongoDB training. Deep dive into NoSQL database architecture, document structure, querying, and optimization techniques.';
+            certUrl = '/Certificate%20image/mongodb.png';
         }
 
         if (!certTitle) return;
@@ -3153,7 +3157,8 @@ setInterval(() => {
     }
 
     // 7. Update alt attributes of the thumbnail images
-    buttons.forEach(btn => {
+    const heroButtons = Array.from(document.querySelectorAll('.SectionHomepageHero button'));
+    heroButtons.forEach(btn => {
         const tImg = btn.querySelector('img');
         if (!tImg) return;
         const tSrc = tImg.getAttribute('src') || '';
@@ -3163,6 +3168,7 @@ setInterval(() => {
         else if (tSrc.includes('CISCO.png')) targetAlt = 'C Essential 1';
         else if (tSrc.includes('dvp.png') || tSrc.includes('Saylor.png')) targetAlt = 'Introduction in Python';
         else if (tSrc.includes('GUVI.png')) targetAlt = 'Web Development';
+        else if (tSrc.includes('mongodb.png')) targetAlt = 'MongoDB';
 
         if (targetAlt && tImg.getAttribute('alt') !== targetAlt) {
             tImg.setAttribute('alt', targetAlt);
@@ -4953,6 +4959,21 @@ function initCertsModal() {
                         </div>
                         <p class="cert-desc">Awarded for successful exhibition and defense of collegiate technical projects, illustrating software implementation depth and architecture styling.</p>
                         <a href="/Certificate%20image/PROJ%20ARYA.png" target="_blank" class="cert-btn">View Full Image</a>
+                    </div>
+                </div>
+
+                <!-- 9. MongoDB -->
+                <div class="cert-card details-fade-in" style="animation-delay: 0.45s;">
+                    <div class="cert-img-wrapper" onclick="window.open('/Certificate%20image/mongodb.png', '_blank')">
+                        <img src="/Certificate%20image/mongodb.png" alt="MongoDB Certification" class="cert-img" />
+                    </div>
+                    <div class="cert-info">
+                        <div class="cert-header">
+                            <h4 class="cert-title">MongoDB Certification</h4>
+                            <span class="cert-issuer">MongoDB</span>
+                        </div>
+                        <p class="cert-desc">Completed MongoDB training. Deep dive into NoSQL database architecture, document structure, querying, and optimization techniques.</p>
+                        <a href="/Certificate%20image/mongodb.png" target="_blank" class="cert-btn">View Full Image</a>
                     </div>
                 </div>
             </div>
