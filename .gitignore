@@ -29,3 +29,20 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
+
+ehthumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.env.*.local
+
+# Logs & debug artifacts
+*.log
+
+# Dependencies
+node_modules/
+.npm/
+.eslintcache
