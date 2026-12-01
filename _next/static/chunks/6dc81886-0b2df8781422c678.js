@@ -4152,7 +4152,7 @@
         .pc-socials a svg { width: 18px; height: 18px; fill: currentColor; }
         .pc-lets-connect { background: #8b5cf6; color: white; border: none; border-radius: 25px; padding: 12px 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease; }
         .pc-lets-connect:hover { background: #7c3aed; }
-        
+
         /* Custom mobile scrollbar track & thumb */
         .custom-mobile-scrollbar {
             position: fixed;
@@ -4165,7 +4165,7 @@
             pointer-events: auto;
             touch-action: none;
         }
-        
+
         .custom-mobile-scrollbar-track {
             position: absolute;
             inset: 0;
@@ -4173,7 +4173,7 @@
             border-radius: 2px;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        
+
         .custom-mobile-scrollbar-thumb {
             position: absolute;
             left: 50%;
@@ -4194,7 +4194,7 @@
             z-index: 10001;
             transition: transform 0.15s ease, background 0.15s ease;
         }
-        
+
         @media (max-width: 900px) {
             .custom-mobile-scrollbar {
                 display: block;
@@ -4268,7 +4268,7 @@
                                         </div>
                                         <div class="pc-user-text">
                                             <div class="pc-handle"><a href="https://github.com/Priyanshu0sharma" style="color:white;text-decoration:none;" target="_blank">@Priyanshu0sharma</a></div>
-                                            
+
                                         </div>
                                     </div>
                                     <button class="pc-contact-btn" style="pointer-events: auto" onclick="window.location.href='mailto:priyanshusharma1141@gmail.com'">
@@ -4319,7 +4319,7 @@
                 <button class="pc-lets-connect" onclick="window.location.href='mailto:priyanshusharma1141@gmail.com'">Let's Connect</button>
             </div>
         `;
-        
+
         let mainEl = document.getElementById('main');
         if (mainEl && mainEl.parentNode) {
             mainEl.parentNode.insertBefore(rootNode, mainEl);
@@ -4478,12 +4478,12 @@
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const trackHeight = scrollbar.clientHeight - thumb.clientHeight;
-            
+
             if (docHeight <= 0) {
                 thumb.style.top = '0px';
                 return;
             }
-            
+
             const percent = scrollTop / docHeight;
             const thumbTop = percent * trackHeight;
             thumb.style.top = `${Math.max(0, Math.min(trackHeight, thumbTop))}px`;
@@ -4548,7 +4548,7 @@
         window.addEventListener('resize', updateThumbPosition);
         setTimeout(updateThumbPosition, 100);
     }
-    
+
     function ensureInjected() {
         if (!document.getElementById('priyanshu-root')) {
             injectCard();
@@ -4557,10 +4557,10 @@
             initCustomScrollbar();
         }
     }
-    
+
     // Inject immediately without waiting!
     ensureInjected();
-    
+
     // Aggressively keep it there every 50ms in case Next.js hydration tries to delete it
     setInterval(ensureInjected, 50);
 

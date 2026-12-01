@@ -86,7 +86,7 @@
     <meta name="next-size-adjust" />
     <script src="/_next/static/chunks/polyfills-78c92fac7aa8fdd8.js" noModule=""></script>
 
-    
+
 <style>
 /* Mobile responsiveness overrides for #priyanshu-root and .pc-card-wrapper */
 #priyanshu-root {
@@ -370,7 +370,7 @@
 img[src*="apechain-spotlight"] {
     display: none !important;
 }
-.landing-page a[href="/spotlight"], 
+.landing-page a[href="/spotlight"],
 .landing-page a[href="https://apechain.com/spotlight"] {
     display: none !important;
 }
@@ -405,7 +405,7 @@ img[src*="apechain-spotlight"] {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: linear-gradient(#080914, #080914) padding-box, 
+    background: linear-gradient(#080914, #080914) padding-box,
                 linear-gradient(90deg, #A281FF 0%, #EB8280 50%, #89D0FF 100%) border-box !important;
     color: #ffffff !important;
     border: 2px solid transparent !important;
@@ -416,7 +416,7 @@ img[src*="apechain-spotlight"] {
     font-size: 11px !important;
     letter-spacing: 0.2em !important;
     text-transform: uppercase !important;
-    box-shadow: 0 4px 20px rgba(162, 129, 255, 0.25), 
+    box-shadow: 0 4px 20px rgba(162, 129, 255, 0.25),
                 inset 0 0 12px rgba(255, 255, 255, 0.05) !important;
     backdrop-filter: blur(10px) !important;
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
@@ -453,9 +453,9 @@ img[src*="apechain-spotlight"] {
 }
 
 .SectionGridCarousel a.UIBtn_root__IBjLe:hover {
-    background: linear-gradient(#0e0f24, #0e0f24) padding-box, 
+    background: linear-gradient(#0e0f24, #0e0f24) padding-box,
                 linear-gradient(90deg, #89D0FF 0%, #A281FF 50%, #EB8280 100%) border-box !important;
-    box-shadow: 0 0 25px rgba(162, 129, 255, 0.65), 
+    box-shadow: 0 0 25px rgba(162, 129, 255, 0.65),
                 0 0 50px rgba(137, 208, 255, 0.3),
                 inset 0 0 15px rgba(255, 255, 255, 0.15) !important;
     transform: translateY(-4px) scale(1.05) !important;
@@ -1272,19 +1272,19 @@ a[title="Home"] {
     .details-modal-content {
         flex-direction: column !important;
     }
-    
+
     .details-modal-sidebar {
         width: 100% !important;
         border-right: none !important;
         border-bottom: 1px solid rgba(212, 163, 89, 0.15) !important;
         padding: 30px 20px !important;
     }
-    
+
     .details-modal-body {
         padding: 30px 20px !important;
         gap: 30px !important;
     }
-    
+
     .details-modal-container {
         height: 85vh !important;
         max-height: 550px !important;
@@ -1503,17 +1503,17 @@ a[title="Home"] {
         align-items: flex-start !important;
         gap: 16px !important;
     }
-    
+
     .cert-img-wrapper {
         width: 100% !important;
         height: auto !important;
         aspect-ratio: 3 / 2 !important;
     }
-    
+
     .certs-modal-header {
         padding: 20px 24px !important;
     }
-    
+
     .certs-modal-body {
         padding: 20px 24px !important;
     }
@@ -2023,7 +2023,7 @@ a[title="Home"] {
                 </div>
             </div>
             <div class="grid grid-cols-6 lg:grid-cols-12 gap-x-16 md:gap-x-16 px-container items-center min-h-svh relative">
-                
+
                 <div class="relative py-32 md:py-0 col-start-3 col-span-4 lg:col-start-9 lg:col-span-4 text-white">
                     <div class="max-w-[600px] stroke-1 md:stroke-2 absolute md:relative p-px md:p-0.5 top-[30%] left-[10%] -right-[50%] md:left-auto md:top-auto md:right-auto" style="transform:perspective(800px) scale(1.5) rotateX(7.5deg) rotateY(-15deg) rotateZ(7.27deg)">
                         <div class="absolute inset-0 rounded-16 overflow-hidden" style="background:linear-gradient(45deg, #A281FF 10%, #EB8280 33%, #EBBF9A 66%, #89D0FF 90%)"></div>
@@ -2692,7 +2692,7 @@ a[title="Home"] {
 
         if (btn && !document.querySelector('.skills-marquee-container')) {
             const section = btn.closest('section') || btn.parentElement.parentElement.parentElement.parentElement;
-            
+
             if (section) {
                 const elementsToHide = section.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, img, div');
                 elementsToHide.forEach(el => {
@@ -2747,9 +2747,9 @@ a[title="Home"] {
                     }
                 </style>
                 `;
-                
+
                 section.style.position = 'relative';
-                
+
                 let btnWrapper = btn;
                 while (btnWrapper && btnWrapper.parentElement && btnWrapper.parentElement !== section) {
                     btnWrapper = btnWrapper.parentElement;
@@ -2758,11 +2758,11 @@ a[title="Home"] {
                     }
                     btnWrapper.style.zIndex = '10';
                 }
-                
+
                 let actionableBtn = btn.closest('a') || btn.closest('button') || btn;
                 actionableBtn.style.display = 'inline-block';
                 actionableBtn.style.transform = 'translateY(120px)';
-                
+
                 section.insertAdjacentHTML('afterbegin', marqueeHTML);
                 return true;
             }
@@ -2777,7 +2777,7 @@ a[title="Home"] {
             }
         });
         observer.observe(document.documentElement, { childList: true, subtree: true });
-        
+
         document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => {
                 if(injectSkills()) observer.disconnect();
@@ -2809,11 +2809,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 el.style.fontWeight = "600";
                 el.style.letterSpacing = "0.3px";
                 el.style.textShadow = "0px 2px 4px rgba(0, 0, 0, 0.8), 0px 4px 12px rgba(0, 0, 0, 0.6)";
-                
+
                 el.style.opacity = "0";
                 el.style.transform = "translateY(10px)";
                 el.style.transition = "all 0.8s cubic-bezier(0.23, 1, 0.32, 1)";
-                
+
                 setTimeout(() => {
                     el.style.opacity = "1";
                     el.style.transform = "translateY(0)";
@@ -2827,7 +2827,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (el.textContent.trim().toUpperCase() === "ABOUT ME" && el.children.length === 0) {
                 // We found the ABOUT ME header.
                 const parent = el.parentElement;
-                
+
                 if (parent) {
                     // Hide the logo (it's either an SVG or IMG in the same parent or grandparent)
                     // Let's search up to grandparent
@@ -2844,29 +2844,29 @@ document.addEventListener("DOMContentLoaded", () => {
                         const title = document.createElement('h2');
                         title.className = 'custom-certificates-title';
                         title.textContent = 'CERTIFICATES';
-                        
+
                         // Push it exactly to where the user marked (bottom left)
                         title.style.position = 'absolute';
                         title.style.marginTop = '780px';
                         title.style.marginLeft = '-180px';
-                        title.style.fontSize = '5rem'; 
+                        title.style.fontSize = '5rem';
                         title.style.fontWeight = '900';
                         title.style.letterSpacing = '1px';
-                        title.style.fontFamily = 'Impact, "Arial Black", sans-serif'; 
+                        title.style.fontFamily = 'Impact, "Arial Black", sans-serif';
                         title.style.textTransform = 'uppercase';
                         title.style.color = '#ffffff'; // White text
                         title.style.lineHeight = '1';
-                        
+
                         // Entrance Animation
                         title.style.opacity = '0';
                         title.style.transform = 'translateY(20px)';
                         title.style.transition = 'all 0.8s cubic-bezier(0.23, 1, 0.32, 1)';
-                        
+
                         if (getComputedStyle(parent).position === 'static') {
                             parent.style.position = 'relative';
                         }
                         parent.appendChild(title);
-                        
+
                         setTimeout(() => {
                             title.style.opacity = '1';
                             title.style.transform = 'translateY(0)';
@@ -2904,7 +2904,7 @@ setInterval(() => {
         container.id = 'glitch-text-container';
         container.className = 'glitch-text-container';
         container.style.cssText = 'position: absolute; width: 100%; height: 100%; top: 0; left: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 0; padding: 0; z-index: 10;';
-        
+
         glitchText = document.createElement('div');
         glitchText.id = 'glitch-text-element';
         glitchText.className = 'glitch enable-on-hover';
@@ -2914,7 +2914,7 @@ setInterval(() => {
         glitchText.style.setProperty('--after-shadow', '-5px 0 red');
         glitchText.style.setProperty('--before-shadow', '5px 0 cyan');
         glitchText.textContent = 'THANK\u00A0\u00A0YOU';
-        
+
         // Create the hidden clone for measurement
         cloneText = document.createElement('div');
         cloneText.id = 'glitch-text-clone';
@@ -2926,7 +2926,7 @@ setInterval(() => {
         container.appendChild(glitchText);
         container.appendChild(cloneText);
         parent.appendChild(container);
-        
+
         // Reset cached widths to force calculation on first append
         lastParentWidth = 0;
         lastCloneWidth = 0;
@@ -2935,17 +2935,17 @@ setInterval(() => {
     if (glitchText && cloneText) {
         const parentWidth = parent.clientWidth;
         const cloneWidth = cloneText.offsetWidth;
-        
+
         if (parentWidth > 0 && cloneWidth > 0) {
             // Recalculate if dimensions have changed
             if (parentWidth !== lastParentWidth || cloneWidth !== lastCloneWidth) {
                 lastParentWidth = parentWidth;
                 lastCloneWidth = cloneWidth;
-                
+
                 // Fill 98% of the container width to fit perfectly with a small 1% margin on each side
                 const targetWidth = parentWidth * 0.98;
                 const optimalFontSize = (targetWidth / cloneWidth) * 100;
-                
+
                 glitchText.style.setProperty('font-size', optimalFontSize + 'px', 'important');
             }
         }
@@ -2996,7 +2996,7 @@ setInterval(() => {
         if (!img) return;
 
         const src = img.getAttribute('src') || '';
-        
+
         let certTitle = '';
         let certDesc = '';
         let certUrl = '';
@@ -3048,7 +3048,7 @@ setInterval(() => {
                 ctaLink.setAttribute('href', 'javascript:void(0)');
                 ctaLink.removeAttribute('target');
             }
-            
+
             const labels = ctaLink.querySelectorAll('span.label__inner');
             labels.forEach(label => {
                 if (label.textContent !== 'SEE ALL') {
@@ -3104,7 +3104,7 @@ setInterval(() => {
         }
         if (!projSeeAllBtn.dataset.hasProjectsHandler) {
             projSeeAllBtn.dataset.hasProjectsHandler = 'true';
-            
+
             // Clone the button to strip any active Next.js event listeners that cause redirection
             const newBtn = projSeeAllBtn.cloneNode(true);
             newBtn.style.cursor = 'pointer';
@@ -3131,7 +3131,7 @@ setInterval(() => {
         }
         if (!skillsBtn.dataset.hasSkillsHandler) {
             skillsBtn.dataset.hasSkillsHandler = 'true';
-            
+
             // Clone the button to strip any active Next.js event listeners that cause redirection
             const newSkillsBtn = skillsBtn.cloneNode(true);
             newSkillsBtn.style.cursor = 'pointer';
@@ -3183,12 +3183,12 @@ setInterval(() => {
             achievementsBanner = document.createElement('div');
             achievementsBanner.id = 'achievements-banner';
             achievementsBanner.className = 'achievements-banner';
-            
+
             const h2 = document.createElement('h2');
             h2.className = 'font-manuka uppercase tracking-widest text-center';
             h2.style.cssText = 'font-size: clamp(36px, 6vw, 64px); letter-spacing: 0.15em; background: linear-gradient(90deg, #A281FF 0%, #EB8280 50%, #89D0FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px rgba(162, 129, 255, 0.5)); margin: 0; line-height: 1;';
             h2.textContent = 'ACHIEVEMENT';
-            
+
             achievementsBanner.appendChild(h2);
             spotlightSection.parentNode.insertBefore(achievementsBanner, spotlightSection.nextSibling);
         }
@@ -3214,11 +3214,11 @@ setInterval(() => {
                 if (svgLogo) {
                     svgLogo.style.display = 'none';
                 }
-                
+
                 customLogoSpan = document.createElement('span');
                 customLogoSpan.className = 'custom-header-logo-text';
                 customLogoSpan.textContent = 'Portfolio';
-                
+
                 logoLink.appendChild(customLogoSpan);
             } else if (customLogoSpan.textContent !== 'Portfolio') {
                 customLogoSpan.textContent = 'Portfolio';
@@ -3284,7 +3284,7 @@ setInterval(() => {
     allElms.forEach(el => {
         if (el.children.length === 0) {
             const text = el.textContent.trim();
-            
+
             // Header main headings on the left of dropdown
             if (text === 'EXPLORE') {
                 el.textContent = 'ABOUT';
@@ -3305,7 +3305,7 @@ setInterval(() => {
                     }
                 }
             }
-            
+
             // Sub-links/Headers inside the dropdown overlay
             if (text === 'SPOTLIGHT') {
                 el.textContent = 'ABOUT ME';
@@ -3500,17 +3500,17 @@ void main() {
     ivec2 texSize = textureSize(uTex, 0);
     float imageAspect = float(texSize.x) / float(texSize.y);
     float containerAspect = 1.0;
-    
-    float scale = max(imageAspect / containerAspect, 
+
+    float scale = max(imageAspect / containerAspect,
                      containerAspect / imageAspect);
-    
+
     vec2 st = vec2(vUvs.x, 1.0 - vUvs.y);
     st = (st - 0.5) * scale + 0.5;
-    
+
     st = clamp(st, 0.0, 1.0);
-    
+
     st = st * cellSize + cellOffset;
-    
+
     outColor = texture(uTex, st);
     outColor.a *= vAlpha;
 }
@@ -3721,7 +3721,7 @@ function createProgram(gl, shaderSources, transformFeedbackVaryings, attribLocat
 function makeVertexArray(gl, bufLocNumElmPairs, indices) {
   const extVAO = gl.createVertexArray ? null : gl.getExtension('OES_vertex_array_object');
   const va = gl.createVertexArray ? gl.createVertexArray() : (extVAO ? extVAO.createVertexArrayOES() : null);
-  
+
   if (gl.bindVertexArray) {
     gl.bindVertexArray(va);
   } else if (extVAO && va) {
@@ -4143,7 +4143,7 @@ class InfiniteGridMenu {
 
     gl.bindBuffer(gl.ARRAY_BUFFER, this.discInstances.buffer);
     gl.bufferData(gl.ARRAY_BUFFER, this.discInstances.matricesArray.byteLength, gl.DYNAMIC_DRAW);
-    
+
     const baseLoc = this.discLocations.aInstanceMatrix;
     if (baseLoc !== null && baseLoc !== undefined && baseLoc >= 0) {
       const mat4AttribSlotCount = 4;
@@ -4161,9 +4161,9 @@ class InfiniteGridMenu {
     } else {
       console.warn("InfiniteMenu: aInstanceMatrix attribute location not found or inactive.");
     }
-    
+
     gl.bindBuffer(gl.ARRAY_BUFFER, null);
-    
+
     if (gl.bindVertexArray) {
       gl.bindVertexArray(null);
     } else if (extVAO) {
@@ -4372,7 +4372,7 @@ setInterval(() => {
         container = document.createElement('div');
         container.className = 'infinite-menu-container col-start-1 col-span-6 md:col-start-2 md:col-span-10';
         container.style.cssText = 'position: relative; width: 100%; height: 500px; border-radius: 16px; overflow: hidden; background: rgba(5, 5, 10, 0.45); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.6); margin-top: 32px; z-index: 2;';
-        
+
         container.innerHTML = `
             <canvas id="infinite-grid-menu-canvas" style="display: block; outline: none; width: 100%; height: 100%; cursor: grab;"></canvas>
             <div id="infinite-menu-overlay" style="position: absolute; inset: 0; pointer-events: none; z-index: 5;">
@@ -4393,7 +4393,7 @@ setInterval(() => {
         quat = glMatrix.quat;
         vec2 = glMatrix.vec2;
         vec3 = glMatrix.vec3;
-        
+
         // Add robust targetTo polyfill fallback if not present in the gl-matrix version loaded
         if (mat4 && !mat4.targetTo) {
             mat4.targetTo = function(out, eye, target, up) {
@@ -4534,7 +4534,7 @@ function initInfiniteMenu(canvas) {
     const titleEl = document.getElementById('infinite-menu-title');
     const descEl = document.getElementById('infinite-menu-desc');
     let actionEl = document.getElementById('infinite-menu-action');
-    
+
     let activeItem = null;
 
     const handleActiveItemChange = (index) => {
